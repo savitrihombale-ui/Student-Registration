@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title required by the assignment -->
+    <title>Student Registration Form</title>
+    <!-- Relative path to our CSS file (we will create this in Step 2) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="form-header">
+            <!-- Main heading required by the assignment -->
+            <h1>Student Registration Form</h1>
+            <p class="subtitle">Please fill in your personal and academic details below.</p>
+        </header>
+
+        <!-- Form sends data to submit.php using POST; novalidate lets our jQuery code handle custom errors -->
+        <form id="registrationForm" action="submit.php" method="POST" novalidate>
+
+            <!-- Section 1: Personal Details -->
+            <fieldset class="form-section">
+                <legend>Personal Details</legend>
+
+                <div class="form-group">
+                    <label for="fullname">Full Name <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="text" id="fullname" name="fullname" placeholder="e.g., Aarav Sharma" required>
+                        <span class="error-msg" id="fullnameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="date" id="dob" name="dob" required>
+                        <span class="error-msg" id="dobError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <div class="inline-options">
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="Male" required> Male
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="Female"> Female
+                            </label>
+                            <label class="option-label">
+                                <input type="radio" name="gender" value="Other"> Other
+                            </label>
+                        </div>
+                        <span class="error-msg" id="genderError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email" placeholder="e.g., aarav@example.com" required>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" required>
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <textarea id="address" name="address" rows="3" placeholder="Enter your residential address" required></textarea>
+                        <span class="error-msg" id="addressError"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Section 2: Academic Details -->
+            <fieldset class="form-section">
+                <legend>Academic Details</legend>
+
+                <div class="form-group">
+                    <label for="usn">USN <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <input type="text" id="usn" name="usn" placeholder="e.g., 1AB22CS001" required>
+                        <span class="error-msg" id="usnError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="branch">Branch <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <select id="branch" name="branch" required>
+                            <option value="">-- Select Branch --</option>
+                            <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                            <option value="ISE">Information Science &amp; Engineering (ISE)</option>
+                            <option value="AI &amp; ML">Artificial Intelligence &amp; ML (AI &amp; ML)</option>
+                            <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                            <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                            <option value="ME">Mechanical Engineering (ME)</option>
+                            <option value="CV">Civil Engineering (CV)</option>
+                        </select>
+                        <span class="error-msg" id="branchError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <select id="semester" name="semester" required>
+                            <option value="">-- Select Semester --</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                        <span class="error-msg" id="semesterError"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Section 3: Skills & Declaration -->
+            <fieldset class="form-section">
+                <legend>Skills &amp; Declaration</legend>
+
+                <div class="form-group">
+                    <label>Skills <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <!-- Using skills[] sends multiple selected values as an array to PHP -->
+                        <div class="checkbox-grid">
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="HTML &amp; CSS"> HTML &amp; CSS
+                            </label>
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="JavaScript"> JavaScript
+                            </label>
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="PHP"> PHP
+                            </label>
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="Python"> Python
+                            </label>
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="Java"> Java
+                            </label>
+                            <label class="option-label">
+                                <input type="checkbox" name="skills[]" value="C / C++"> C / C++
+                            </label>
+                        </div>
+                        <span class="error-msg" id="skillsError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group declaration-group">
+                    <div class="input-wrap full-width">
+                        <label class="option-label declaration-label">
+                            <input type="checkbox" id="declaration" name="declaration" value="Agreed" required>
+                            I hereby declare that all the details entered above are true and correct to the best of my knowledge.
+                        </label>
+                        <span class="error-msg" id="declarationError"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Register</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Official jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Relative path to our custom JS/jQuery file (we will create this in Step 3) -->
+    <script src="js/script.js"></script>
+</body>
+</html>

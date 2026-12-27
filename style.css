@@ -1,0 +1,346 @@
+/* Base reset and typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0fdfa; /* Very light teal tint */
+    color: #1f2937;
+    line-height: 1.6;
+    padding: 24px 16px;
+}
+
+/* Main card container */
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.1);
+    overflow: hidden;
+    border: 1px solid #ccfbf1;
+}
+
+/* Page header */
+.form-header {
+    background-color: #0F766E; /* Required teal accent */
+    color: #ffffff;
+    padding: 24px 28px;
+    text-align: center;
+}
+
+.form-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #ccfbf1;
+}
+
+/* Form layout */
+form {
+    padding: 24px 28px 30px;
+}
+
+.form-section {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+}
+
+.form-section legend {
+    padding: 0 10px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #0F766E;
+}
+
+/* Two-column row on desktop: label on left, input + error on right */
+.form-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group > label {
+    width: 160px;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding-top: 8px;
+    color: #374151;
+}
+
+.req {
+    color: #dc2626;
+}
+
+/* Input wrapper holds the control and its inline error message */
+.input-wrap {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.input-wrap.full-width {
+    width: 100%;
+}
+
+/* Standard text, date, email, tel, select, and textarea styling */
+input[type="text"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    max-width: 320px;
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1f2937;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+}
+
+/* Highlight invalid fields in red */
+input.input-error,
+select.input-error,
+textarea.input-error {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+/* Radio buttons and skill checkboxes */
+.inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+    gap: 10px 16px;
+    width: 100%;
+    max-width: 360px;
+    padding-top: 6px;
+}
+
+.option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #0F766E;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.declaration-label {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.declaration-label input[type="checkbox"] {
+    margin-top: 4px;
+}
+
+/* Error message displayed beside/below each field */
+.error-msg {
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-height: 1em;
+}
+
+/* Action buttons */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 26px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: #0F766E;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #115e59;
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+/* Styles for submit.php result & message pages */
+.result-body {
+    padding: 26px 28px 30px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 24px;
+}
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.details-table th,
+.details-table td {
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    text-align: left;
+    vertical-align: top;
+}
+
+.details-table th {
+    width: 34%;
+    background-color: #f0fdfa;
+    color: #0F766E;
+    font-weight: 600;
+}
+
+.details-table tr:nth-child(even) td {
+    background-color: #f9fafb;
+}
+
+.alert-box {
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.alert-error ul {
+    margin: 8px 0 0 20px;
+}
+
+.alert-info {
+    background-color: #f0fdfa;
+    border: 1px solid #99f6e4;
+    color: #115e59;
+}
+
+/* Responsive layout for phones */
+@media (max-width: 640px) {
+    body {
+        padding: 12px 10px;
+    }
+
+    .form-header {
+        padding: 20px 16px;
+    }
+
+    .form-header h1 {
+        font-size: 1.45rem;
+    }
+
+    form,
+    .result-body {
+        padding: 18px 16px 22px;
+    }
+
+    .form-group {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group > label {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea,
+    .checkbox-grid {
+        max-width: 100%;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
